@@ -1,0 +1,40 @@
+23 December 2026 UTC
+Lean 4.37.1 and Mathlib 4.37.1
+Build 20261223T073022-53236-912da544
+
+The following excerpts cover a package build using cached dependencies.
+The fresh replays appear in excerpts.txt.
+
+Matched all 310 files and generated IsingSuite against the replayed tree.
+Verified existing power
+Verified existing ratio
+Verified existing patch
+Verified existing spectrum
+Reconstructing heat
+Parsed 95 declarations
+Pinned kernel accepted CLMX437.CubicInput.Collar.Contact.spatial_input
+Saved HeatArchive
+Fresh HeatArchive matches the previous kernel output byte for byte.
+
+lake build Gain Edge
+Build completed successfully (18655 jobs).
+lake build IsingSuite
+Build completed successfully (19096 jobs).
+
+Selected axiom reports after importing IsingSuite
+
+'Cubic.Gain.onset_two_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Edge.endpoint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.beta_critical_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spatial.physical_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spatial.sharp_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spatial.term_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spatial.spatial_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spatial.heatTerm_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Bulk.spatial_to_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Marginal.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.frequent_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Package checks passed.
+Package test exit 0

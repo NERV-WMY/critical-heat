@@ -1,0 +1,150 @@
+name = "ising3d"
+version = "1.0.0"
+moreLeanArgs = ["--trust=0", "-j1", "-DwarningAsError=true"]
+allowNonModules = true
+defaultTargets = ["Gain", "Edge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "Beta"
+srcDir = "src"
+globs = ["Beta.Average", "Beta.Averaged", "Beta.Blocks", "Beta.Collision", "Beta.Crossing", "Beta.Dyadic", "Beta.Envelope", "Beta.Growth", "Beta.Input", "Beta.Integral", "Beta.Mesh", "Beta.Order", "Beta.Physical", "Beta.Pure", "Beta.Reindex", "Beta.Shift", "Beta.Spatial", "Beta.Uniform"]
+
+[[lean_lib]]
+name = "Boost"
+srcDir = "src"
+globs = ["Boost", "Boost.Compare", "Boost.Critical", "Boost.Finite", "Boost.PlusMax", "Boost.Tilt"]
+
+[[lean_lib]]
+name = "Bulk"
+srcDir = "src"
+globs = ["Bulk.Box", "Bulk.BulkHeat", "Bulk.Centers", "Bulk.Embed", "Bulk.Ferromagnet", "Bulk.Local", "Bulk.Pressure", "Bulk.Response", "Bulk.Secants", "Bulk.Walls", "Bulk.Window"]
+
+[[lean_lib]]
+name = "Critical"
+srcDir = "src"
+globs = ["Critical", "Critical.Analytic", "Critical.ChiDerivative", "Critical.Concavity", "Critical.ContinuousScale", "Critical.Convex", "Critical.Curvature", "Critical.Discrete", "Critical.Energy", "Critical.Envelopes", "Critical.Heat", "Critical.Inverse", "Critical.Isotherm", "Critical.Lee", "Critical.Lower", "Critical.Magnet", "Critical.Rates", "Critical.Resolution", "Critical.Responses", "Critical.Scaling", "Critical.Slopes", "Critical.Susceptibility", "Critical.Windows"]
+
+[[lean_lib]]
+name = "Cubic"
+srcDir = "src"
+globs = ["Cubic", "Cubic.Angle", "Cubic.Base", "Cubic.Cesaro", "Cubic.Disk", "Cubic.Endpoint", "Cubic.Field", "Cubic.FieldDisplay", "Cubic.FieldFilter", "Cubic.FieldPartition", "Cubic.FieldSeries", "Cubic.Filter", "Cubic.FilterFejer", "Cubic.FilterFourier", "Cubic.Finite", "Cubic.Grid", "Cubic.Local", "Cubic.LocalSpin", "Cubic.Moments", "Cubic.Partition", "Cubic.Physical", "Cubic.Roots"]
+
+[[lean_lib]]
+name = "CubicHeat"
+srcDir = "src"
+globs = ["CubicHeat"]
+
+[[lean_lib]]
+name = "CubicThermal"
+srcDir = "src"
+globs = ["CubicThermal"]
+
+[[lean_lib]]
+name = "Edge"
+srcDir = "src"
+globs = ["Edge.Modes", "Edge.Result"]
+
+[[lean_lib]]
+name = "Exponent"
+srcDir = "src"
+globs = ["Exponent", "Exponent.Averages", "Exponent.Formula"]
+
+[[lean_lib]]
+name = "FieldPatch"
+srcDir = "src"
+globs = ["FieldPatch.Geometry", "FieldPatch.Prediction", "FieldPatch.Result", "FieldPatch.Rows", "FieldPatch.Torus", "FieldPatch.Variation"]
+
+[[lean_lib]]
+name = "Gain"
+srcDir = "src"
+globs = ["Gain.Band", "Gain.Blocks", "Gain.Compare", "Gain.Exterior", "Gain.Gradient", "Gain.Interpolation", "Gain.Moment", "Gain.Onset", "Gain.Parity", "Gain.Reflection", "Gain.Scales", "Gain.Secant", "Gain.Torus", "Gain.Triangle"]
+
+[[lean_lib]]
+name = "Grid"
+srcDir = "src"
+globs = ["Grid.Band", "Grid.Bound", "Grid.Confirmed", "Grid.Count", "Grid.Coupling", "Grid.Cut", "Grid.Formula", "Grid.Gap", "Grid.Locate", "Grid.Oracle", "Grid.Products", "Grid.Resolution", "Grid.Sample", "Grid.Slopes", "Grid.Uniform"]
+
+[[lean_lib]]
+name = "HardyHeat"
+srcDir = "src"
+globs = ["HardyHeat"]
+
+[[lean_lib]]
+name = "IsingPort"
+srcDir = "src"
+globs = ["IsingPort.Apply", "IsingPort.Box", "IsingPort.Coefficients", "IsingPort.Compare", "IsingPort.Conclude", "IsingPort.Costs", "IsingPort.Hankel", "IsingPort.HankelMap", "IsingPort.Identify", "IsingPort.Line", "IsingPort.Linear", "IsingPort.Match", "IsingPort.Model", "IsingPort.Native", "IsingPort.Order", "IsingPort.Patch", "IsingPort.PatchReading", "IsingPort.Ratio", "IsingPort.Reading", "IsingPort.Selected", "IsingPort.Short", "IsingPort.Uniqueness", "IsingPort.Value", "IsingPort.Variation"]
+
+[[lean_lib]]
+name = "IsingSuite"
+srcDir = "src"
+globs = ["IsingSuite"]
+
+[[lean_lib]]
+name = "Lower"
+srcDir = "src"
+globs = ["Lower", "Lower.Arms", "Lower.Assign", "Lower.Average", "Lower.Barrier", "Lower.Blocks", "Lower.Boxes", "Lower.Canonical", "Lower.Clean", "Lower.Collar", "Lower.Collect", "Lower.Contact", "Lower.Core", "Lower.Count", "Lower.Curve", "Lower.DSSFieldUpdate", "Lower.DSSGibbsMeasure", "Lower.DSSInfluence", "Lower.DSSInterpolation", "Lower.Direct", "Lower.Divergence", "Lower.Dyadic", "Lower.Expose", "Lower.Faces", "Lower.Field", "Lower.Fine", "Lower.Finite", "Lower.Flip", "Lower.Flow", "Lower.Gauge", "Lower.Gibbs", "Lower.Heated", "Lower.Holley", "Lower.Influence", "Lower.Interior", "Lower.Isolates", "Lower.Lebowitz", "Lower.LocalPins", "Lower.LocalTests", "Lower.Mass", "Lower.Matrix", "Lower.Mesh", "Lower.Multiplicity", "Lower.Order", "Lower.Ordered", "Lower.Packing", "Lower.Paths", "Lower.Pieces", "Lower.Pins", "Lower.Plan", "Lower.PlusRatio", "Lower.RandomCluster", "Lower.SectorLoad", "Lower.Seed", "Lower.Separate", "Lower.Signals", "Lower.Stage", "Lower.Step", "Lower.Susceptibility", "Lower.Tests", "Lower.Torus", "Lower.Uniform", "Lower.Unique", "Lower.Wide", "Lower.WidePins", "Lower.Window", "Lower.WireAtom", "Lower.WireAvoid", "Lower.WireHit", "Lower.WireSector", "Lower.WireSplit", "Lower.WireSquare", "Lower.Witness", "Lower.Zone"]
+
+[[lean_lib]]
+name = "MarginalHeat"
+srcDir = "src"
+globs = ["MarginalHeat"]
+
+[[lean_lib]]
+name = "Plus"
+srcDir = "src"
+globs = ["Plus", "Plus.Base", "Plus.Comparison", "Plus.Energy", "Plus.Extension", "Plus.Geometry", "Plus.Pin", "Plus.Secants"]
+
+[[lean_lib]]
+name = "RationalBand"
+srcDir = "src"
+globs = ["RationalBand.Coefficients", "RationalBand.Division", "RationalBand.Exact"]
+
+[[lean_lib]]
+name = "ReadBonds"
+srcDir = "src"
+globs = ["ReadBonds"]
+
+[[lean_lib]]
+name = "ShellSums"
+srcDir = "src"
+globs = ["ShellSums"]
+
+[[lean_lib]]
+name = "SpatialHeat"
+srcDir = "src"
+globs = ["SpatialHeat"]
+
+[[lean_lib]]
+name = "Spectrum"
+srcDir = "src"
+globs = ["Spectrum", "Spectrum.Bounds", "Spectrum.Integrated", "Spectrum.Relative", "Spectrum.Series", "Spectrum.Slopes"]
+
+[[lean_lib]]
+name = "Switch"
+srcDir = "src"
+globs = ["Switch", "Switch.Atom", "Switch.Base", "Switch.Bound", "Switch.Cluster", "Switch.Combine", "Switch.Component", "Switch.Cut", "Switch.Expansion", "Switch.Exponent", "Switch.Fibre", "Switch.Mass", "Switch.Monotone", "Switch.Orientation", "Switch.Point", "Switch.Split", "Switch.StrongBarrier", "Switch.Torus"]
+
+[[lean_lib]]
+name = "TailProof"
+srcDir = "src"
+globs = ["TailProof.Basic", "TailProof.Cutoff", "TailProof.Pressure", "TailProof.Result", "TailProof.Tauberian"]
+
+[[lean_lib]]
+name = "Threshold"
+srcDir = "src"
+globs = ["Threshold", "Threshold.Barrier", "Threshold.Beta", "Threshold.Bridge", "Threshold.Continuous", "Threshold.Domination", "Threshold.Dyadic", "Threshold.Flow", "Threshold.Formula", "Threshold.Gradient", "Threshold.Gram", "Threshold.Hot", "Threshold.Kernel", "Threshold.Limits", "Threshold.Mirror", "Threshold.Multiplicative", "Threshold.Nested", "Threshold.Order", "Threshold.PolynomialSeries", "Threshold.Reflection", "Threshold.Scale", "Threshold.SignalBeta"]
+
+[[lean_lib]]
+name = "Window"
+srcDir = "src"
+globs = ["Window", "Window.Base", "Window.Bins", "Window.Covariance", "Window.Cube", "Window.Endpoints", "Window.Exchange", "Window.Geometry", "Window.Induction", "Window.Law", "Window.Margins", "Window.Mixing", "Window.Orbits", "Window.Path", "Window.Projection", "Window.Ratios", "Window.Scales", "Window.Small", "Window.Sum", "Window.Sums", "Window.Tilt", "Window.Weights"]
+
+[[lean_lib]]
+name = "WindowHeat"
+srcDir = "src"
+globs = ["WindowHeat"]

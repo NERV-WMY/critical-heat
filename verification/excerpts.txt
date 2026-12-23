@@ -1,0 +1,39 @@
+20261222T041831-15836-3708f5f9
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Verified seven certificate receipts, kernel objects, parent hashes and tools.
+Checked native 211704 declarations and 269784 nodes Counter({'Classical.choice Quot.sound propext': 163271, '(none)': 20750, 'propext': 14754, 'Quot.sound propext': 10123, 'Quot.sound': 1892, 'Classical.choice propext': 601, 'Classical.choice': 245, 'Classical.choice Quot.sound': 68})
+Fresh replay passed release native IsingSuite
+Fresh replay passed release lattice LatticeSuite
+Fresh replay passed release source IsingSuite
+Fresh replay passed release zero IsingSuite
+Fresh replay passed release partition-v1 IsingSuite
+Fresh replay passed release pressure-v1 IsingSuite
+Passed verify all
+Overall exit 0
+
+20261222T085410-56036-e12b1971
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Verified seven certificate receipts, kernel objects, parent hashes and tools.
+Checked native 211736 declarations and 269817 nodes Counter({'Classical.choice Quot.sound propext': 163302, '(none)': 20750, 'propext': 14755, 'Quot.sound propext': 10123, 'Quot.sound': 1892, 'Classical.choice propext': 601, 'Classical.choice': 245, 'Classical.choice Quot.sound': 68})
+Fresh replay passed release native IsingSuite
+Fresh replay passed release lattice LatticeSuite
+Passed verify native
+Overall exit 0
+
+20261222T084939-48136-a0ca1993
+'Cubic.HardyHeat.balance_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.charge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.critical_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.frequent_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.height_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.height_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.height_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.load_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.lower_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.upper_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.window_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.HardyHeat.window_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed check native
+Overall exit 0

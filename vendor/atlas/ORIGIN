@@ -1,0 +1,98 @@
+Source repository https://github.com/Deicyde/atlas-lean
+Source revision 035e1808ca0c8983682b74153a02628d616d77ce
+License Apache-2.0, reproduced with the upstream preface in LICENSE
+
+This source slice provides the legacy Code.Ising.InfiniteVolume module,
+the GKS correlation inequalities, and their six local prerequisites.
+It uses the existing project mathlib. The legacy Code declarations
+already cover the relevant structures in the parallel PhyslibExt and
+MathlibExt developments.
+The local port adopts the Lean module system and adapts SimpleGraph
+symmetry instances and the adjacency lemma to Lean v4.37.0-rc1.
+
+Upstream source paths and unmodified SHA-256 digests
+
+Atlas/StatisticalMechanics/Code/Foundations/ConfigSpace.lean
+67e7b98e83046b04fe6e2b6c787fdf68e1d55404ef3ee268c01d5e04438bd439
+Atlas/StatisticalMechanics/Code/Foundations/Prokhorov.lean
+80a503d3c83e207f6d46fba40ab68e3ccc733561097dee234302cf167e6573aa
+Atlas/StatisticalMechanics/Code/Foundations/WeakConvergence.lean
+1027f75b46c0342216d930f495cdd4b9488ee792f286b65b75ce2d3045e224ce
+Atlas/StatisticalMechanics/Code/Ising/GKS.lean
+c612ac62febc9c8ec8a2f143e47b1a2684d2f2bd6bb0c6c490c0aa6cbed3b051
+Atlas/StatisticalMechanics/Code/Ising/Gibbs.lean
+ff6fb4c615200e42bfbea2a6a06574b279e5508549221fef8adb23a2cc0fc0d6
+Atlas/StatisticalMechanics/Code/Ising/InfiniteVolume.lean
+9f055506508a933811a168aad82400ae85a0b9390ebfc308927d6d5b5a7a41ba
+Atlas/StatisticalMechanics/Code/Lattice/BoundaryConditions.lean
+e99025584dae7d8f288280ecf793d044dcf46e72e9a6000715700974d2829318
+Atlas/StatisticalMechanics/Code/Lattice/HypercubicLattice.lean
+c719a4ca35a2cad1198167f78a6f8b3bb96fda3f1f23ad305eaab087ee68e630
+
+Finite periodic covariance and quantitative Fourier/Green estimate
+
+This subset of the same pinned StatisticalMechanics source tree supplies
+StatMech.FrontierA.isingTorusTwoPoint_blockDifferenceAverage_le_green and
+StatMech.FrontierA.exists_finiteTorusBlockDifferenceAverage_zeroModeGreen_le_power.
+The former retains the zero Fourier mode. No subcritical zero-mode bound is
+an assumption of either finite-torus theorem.
+
+Local changes select the required declarations and their imports, add public Lean
+module boundaries, and adapt proofs to the project toolchain. In particular, the
+Gaussian line derivative helper is exposed where it occurs in a public statement,
+the low-momentum cutoff binder is explicit, and the empty completed-box sides
+function is rewritten by extensionality. The limited Riemann module provides the
+physical embedding and torus cardinal without the continuum Riemann-sum theorem.
+
+Upstream files and original SHA-256 hashes
+Atlas/StatisticalMechanics/Code/FrontierA/IsingDyadicGreenGrid.lean
+b256e67c99765a8fe88f68183dfdc8ad88edcc82483b5c05e774d3e97039474b
+Atlas/StatisticalMechanics/Code/FrontierA/IsingDyadicGreenLowMomentum.lean
+20e4b6e53fafb0c4c7cf70a5eef85ab562da18002b76deb7bd619fcf9d13e562
+Atlas/StatisticalMechanics/Code/FrontierA/IsingDyadicGreenRiemann.lean
+ee3c696cb3e499b71e2b95c552e82e806359db258d637697d9831c2570ec2a57
+Atlas/StatisticalMechanics/Code/FrontierA/IsingInfraredBlockAverage.lean
+db66781c5069d1bcfa6b3eaf51c1447c481fbabbc76b86824cc828e60f820fbf
+Atlas/StatisticalMechanics/Code/FrontierA/IsingInfraredContinuumGreen.lean
+6ec478f324901eebe69fa6d0ecaaa34dfa72275abf5ac9254327e9ac34dff647
+Atlas/StatisticalMechanics/Code/FrontierA/IsingInfraredMomentumShell.lean
+b64d3d20f0ed64eeac2eb8b3caac0b2860c83f1f169da201a65971f217650506
+Atlas/StatisticalMechanics/Code/FrontierA/IsingInfraredReduction.lean
+c47492d6afcc966d7975bcb58fb891fefdfd3e24a4aefa9234694488c6fd03c7
+Atlas/StatisticalMechanics/Code/FrontierA/IsingInfraredSpatial.lean
+f5a74092eaaf943bd1668d8300dafcbb3f793888b2c3d79ee030e001142f555a
+Atlas/StatisticalMechanics/Code/FrontierA/IsingReflectionKernel.lean
+4ea8ee948a60f286aa0cbb5bf0fc2671d3e068c2b8fa6f4a647b090769692764
+Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusAxisBlockAverage.lean
+2f193fb0eaf6be318afd6ebd7d8a4d7b29900ffbfc64047b9339677bdaf79c36
+Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusBlockQuantitative.lean
+d38c8296f0ebe35ff335ef4cd00a16783fdf6de0d0e05ca930e8370905c97eba
+Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusCharacter.lean
+71d4aa9b1015620d0c363a1e3eec464d492c6af1d218b62be86bb3a961a69cc9
+Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusCharacterCoordinates.lean
+d9be0aeec89a682b0c8606caf70b49aeba23e878e1f78b87e28b8708f2e325d0
+Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusDissemination.lean
+a4d35af60ddf3d87aa147ec56c032f016bdabe02f1cd009efe80eb8bd7432cd8
+Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusGaussianDomination.lean
+2efa8e491bec2b485bcf5e50f3c0797130f50398c07fd917dc7f0616b5adb188
+Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusReflection.lean
+4a04a7f8d586d68a0dbe3826612ef6dfeb9ecdfc150930a91d216c9e9103485a
+Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusStationarity.lean
+f53dc7efe93487f5431305e7998c26381428c1ea46279c2328ad5c8f39281c98
+Atlas/StatisticalMechanics/Code/Lattice/BoxSurfaceVolume.lean
+0354474e280156c6dec4d542ab513e176503cca624ff8ab35e173fe84fe4585c
+
+Magnetization and critical threshold
+This slice adds the Atlas plus magnetization and threshold definitions
+for comparison with the native finite-volume plus-state limit.
+The local port adopts the Lean module system and adapts the open graph
+symmetry constructor to Lean v4.37.0-rc1.
+
+Atlas/StatisticalMechanics/Code/Foundations/ProductMeasure.lean
+1e84f99c194abdfbbafeb2c9c466f55224d53f7c1b08506d68137b786aea648c
+Atlas/StatisticalMechanics/Code/Lattice/Clusters.lean
+55ed299704a3782a49439d0ffe3fb7025fbb367eccbcad7ad3adfe1d0eff8f2a
+Atlas/StatisticalMechanics/Code/Percolation/Theta.lean
+a5324084427ea7cfa76833c6598027796221d0ec4a9ccf82b18fb3e934e4b5f7
+Atlas/StatisticalMechanics/Code/Ising/Magnetization.lean
+2db4bb50cb961be310c492db49aac1aafb3e76bf69888e462d25018f6cef55fc

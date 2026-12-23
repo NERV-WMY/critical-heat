@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Reconstruct the five inputs to IsingSuite from checked proof text.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ $# != 1 || ! -d "$1" ]]; then
+  echo "Usage: bash proof/restore /absolute/path/to/beta-v1-assets" >&2
+  exit 64
+fi
+assets=$(cd "$1" && pwd -P)
+root=$(pwd -P)
+export LEAN_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+[[ "$(lean --githash)" == 6be762c4573d467cf3159beda61a8e74cc269a36 ]]
+export LEAN_SYSROOT="$(lean --print-prefix)"
+export PATH="$LEAN_SYSROOT/bin:$PATH"
+export LD_LIBRARY_PATH="$LEAN_SYSROOT/lib/lean:$LEAN_SYSROOT/lib:${LD_LIBRARY_PATH:-}"
+out="$root/.lake/build/lib/lean"
+mkdir -p "$out/CubicArchive"
+tmp=$(mktemp -d "$root/.lake/transport.XXXXXXXX")
+mkdir -p "$tmp/IsingPort"
+export LEAN_PATH="$tmp"
+flags=(-j1 --trust=0 -DwarningAsError=true)
+for f in Reader Cache Rebuild Extend Shape RebuildHeat Driver; do
+  lean "${flags[@]}" --root="$root/proof" -c "$tmp/$f.c" -o "$tmp/$f.olean" "$root/proof/$f.lean"
+  leanc -O2 -fPIC -c -o "$tmp/$f.o" "$tmp/$f.c"
+done
+(
+  cd "$tmp"
+  leanc -leanshared -Wl,--threads=1 -o Cache Cache.o Reader.o -l:libleanshared.so
+  leanc -leanshared -Wl,--threads=1 -o Driver Driver.o Rebuild.o Extend.o Shape.o RebuildHeat.o -l:libleanshared.so
+)
+for f in Line Model Order Ratio Linear Patch Hankel; do
+  lean "${flags[@]}" --root="$root/src" -o "$tmp/IsingPort/$f.olean" "$root/src/IsingPort/$f.lean"
+done
+export LEAN_PATH="$tmp:$out"
+hash_file() { sha256sum -- "$1" | cut -d' ' -f1; }
+while read -r name compressed expanded checked; do
+  case "$name" in
+    power|ratio|patch|spectrum)
+      input="$assets/$name.ndjson.xz"
+      target="$out/CubicArchive/${name^}.olean" ;;
+    heat)
+      input="$root/proof/heat.ndjson.xz"
+      target="$out/HeatArchive.olean" ;;
+    *) exit 65 ;;
+  esac
+  [[ -f "$input" && "$(hash_file "$input")" == "$compressed" ]] || { echo "Missing or mismatched input $input" >&2; exit 1; }
+  [[ "$(xz -dc -- "$input" | sha256sum | cut -d' ' -f1)" == "$expanded" ]] || { echo "Expanded hash mismatch for $name" >&2; exit 1; }
+  if [[ -e "$target" ]]; then
+    [[ "$(hash_file "$target")" == "$checked" ]] || { echo "Conflicting module $target. Use a clean build directory." >&2; exit 1; }
+    echo "Verified existing $name"
+    continue
+  fi
+  echo "Reconstructing $name"
+  xz -dc -- "$input" | "$tmp/Cache" /dev/stdin "$tmp/$name.bin"
+  "$tmp/Driver" "$name" "$tmp/$name.bin" "$tmp/$name.olean"
+  [[ "$(hash_file "$tmp/$name.olean")" == "$checked" ]] || { echo "Kernel output hash mismatch for $name" >&2; exit 1; }
+  mv -n -- "$tmp/$name.olean" "$target"
+  [[ "$(hash_file "$target")" == "$checked" ]]
+  unlink "$tmp/$name.bin"
+done < "$root/proof/inputs.sha256"
+echo "Checked the five archive modules. Compiler intermediates retained in $tmp."

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.xz -text
+*.pdf -text
+*.csv -text

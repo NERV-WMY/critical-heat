@@ -1,0 +1,14 @@
+Source: Zhongpu Qiu, Universal rotational invariance of two-point functions in cubic lattice models: Ising, Potts and O(N)
+Repository: https://github.com/whyihaveyou/rp-rotation-lean
+Revision: d356bb2f5c5a5966d608cc900ccd372c81373389 (v1.0.0)
+Archive: https://doi.org/10.5281/zenodo.24557203
+License: CC BY 4.0, reproduced in LICENSE
+
+NonzeroQFT/HankelSpectrumMonotone.lean adapts the bounded scalar sequence
+argument in MathlibProbe/IsingSiteReflection.lean. NonzeroQFT/HankelSpectrumMeasure.lean
+adapts the Hausdorff moment construction in MathlibProbe/PacketHausdorff.lean.
+NonzeroQFT/AngularStripGlue.lean generalizes the strip-overlap argument of
+MathlibProbe/AngularStrip.lean to strips with arbitrary real centers and widths.
+NonzeroQFT/SpectralPacketFourierGram.lean adapts the finite Gram quadrature
+argument in MathlibProbe/PacketQuadrature.lean to the transverse Fourier integral.
+See the individual source notices for the original declarations and modifications.

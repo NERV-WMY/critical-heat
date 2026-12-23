@@ -1,0 +1,7 @@
+# Credits and licenses
+
+The proof uses the critical lattice limits of Chi-Ming Chang, Reiko Liu, Wen-Jie Ma and Fengjun Xu. The [proof](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/tree/f339630163792719524599b8a05268244be3bf3a) and [definitions](https://github.com/TheoryLandscape/three-dimensional-ising-model/tree/b0f8f6bde4bb6f4f52c6f8f40a605cdbad8f9c8a) have separate Apache 2.0 notices in this directory. In the transported declarations, names are prefixed and one proof of `scalar_window` is replaced at the same type. The [beta-v1 derivation archive](https://github.com/NERV-WMY/ising-cubic-critical-lean/releases/tag/beta-v1) includes the replacement in `CLMX/Scalar.lean`.
+
+The subdirectories preserve upstream licenses and origin records. In particular, [Zhongpu Qiu's work](rp-rotation/ORIGIN) is used under [CC BY 4.0](rp-rotation/LICENSE). The [OpenAI Ising source](openai-math/ORIGIN) also underlies the adapted deletion arguments in `Lower`. Additional credits include [OSReconstruction](https://github.com/xiyin137/OSreconstruction/tree/cf0904e34a7c146a9f312f601e3707dca4a87697) (© 2025 ModularPhysics Contributors) and OSforGFF (© 2025 Michael R. Douglas, Sarah Hoback, Anna Mei and Ron Nissim, revision `fef84a82937dfd2bb7f672108a72da329d3ef0fd`).
+
+The adapted Lean declaration reader is by Henrik Böving (© 2025 Lean FRO, LLC). Its Apache 2.0 license accompanies the reader in the repository's `proof` directory.

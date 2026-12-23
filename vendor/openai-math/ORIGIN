@@ -1,0 +1,19 @@
+Upstream: https://github.com/openai/math
+Revision: 231fff3d84657fd4e36282e32c099d048bbe6b68
+License: Apache-2.0, reproduced from the upstream LICENSE in this directory.
+
+Upstream source directory: lean/OAI/Probability/Ising/
+Local source directory: NonGaussianQFT/Deletion/
+
+GibbsMeasure.lean -> DSSGibbsMeasure.lean
+Interpolation.lean -> DSSInterpolation.lean
+FieldUpdate.lean -> DSSFieldUpdate.lean
+Influence.lean -> DSSInfluence.lean
+
+The four files prove the finite ferromagnetic Ising covariance bound of
+J. Ding, J. Song and R. Sun, arXiv:2107.09243, Corollary 1.3, for real fields.
+The local version uses the project's module syntax, replaces broad imports
+with individual mathlib modules, and places the declarations under
+ConstructiveQFT.Model.Ising3D.ScalingLimit.DSS. Proof adjustments reflect
+the local Lean and mathlib versions. The subsequent differentiation and
+translation to the labelled current graph are local developments.

@@ -1,0 +1,8 @@
+Source repository https://github.com/mrdouglasny/bochner
+Source revision 58405ecd328cf8383a1c0b53d37605fe61a0b3f6
+License Apache-2.0, reproduced in LICENSE
+
+This subset provides Bochner's theorem for finite-dimensional real inner
+product spaces. It contains the three source modules in the import closure
+of Bochner/Main.lean. The local port adopts the Lean module system and updates
+imports, lemma names and proof elaboration for Lean v4.37.0-rc1.
