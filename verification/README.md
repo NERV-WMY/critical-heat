@@ -12,7 +12,7 @@ lake exe cache get
 lake build Gain Edge
 ```
 
-The [two coupling series](../src/Gain/Onset.lean#L105) use [finite tests](../src/Gain/Scales.lean). For every fixed $K\geq0$, the [Lee–Yang edge theorem](../src/Edge/Result.lean#L336) gives convergence of the minimum of $(1-\mathrm{Re}\,z)/2$ over the zeros of the periodic torus as its side length tends to infinity. The [finite error theorem](../src/Edge/Result.lean#L327) gives an enclosure under an explicit Chebyshev test.
+The [two coupling series](../src/Gain/Onset.lean#L105) use [finite tests](../src/Gain/Scales.lean). For every fixed $K\geq0$, the [Lee–Yang edge theorem](../src/Edge/Result.lean#L336) gives convergence of the minimum of $(1-\mathrm{Re}(z))/2$ over the zeros of the periodic torus as its side length tends to infinity. The [finite error theorem](../src/Edge/Result.lean#L327) gives an enclosure under an explicit Chebyshev test.
 
 A separate [moment endpoint theorem](../src/Edge/Result.lean#L615) requires a common $W\geq1$ satisfying `Control` for every row and strictly positive limits of all fixed positive moments. It gives a log-moment error bound of $(\log(64W)+3\log k)/k$. Applying it to a physical endpoint still requires these hypotheses.
 

@@ -9,7 +9,7 @@ K_c=\frac9{16}+\sum_{j=0}^{\infty}(x_{j+1}-x_j),
 \qquad |K_c-x_j|\leq\frac{7}{16\cdot 2^j}.
 ```
 
-For every $K\geq0$, the [Lee–Yang edge theorem](src/Edge/Result.lean#L336) also proves that the minimum of $(1-\mathrm{Re}\,z)/2$ over the finite torus zeros converges as the side length tends to infinity.
+For every $K\geq0$, the [Lee–Yang edge theorem](src/Edge/Result.lean#L336) also proves that the minimum of $(1-\mathrm{Re}(z))/2$ over the finite torus zeros converges as the side length tends to infinity.
 
 ## What Lean proves about critical heat
 
